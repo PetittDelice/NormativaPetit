@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Normativa Petit Délice </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #3e2723 0%, #2c1810 50%, #3e2723 100%);
+            color: #fdf6e3;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #4e342e 0%, #3e2723 50%, #2c1810 100%);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid #d4a574;
+        }
+
+        .hero-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .cake-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 10px rgba(212, 165, 116, 0.5));
+        }
+
+        .hero-title h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #d4a574, #c19a6b, #8b6f47);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #d4a574;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: #e8d5b7;
+            margin-bottom: 2rem;
+        }
+
+        .warning-box {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #6d4c41 0%, #5d4037 100%);
+            border: 2px solid #d4a574;
+            border-radius: 0.75rem;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.4);
+        }
+
+        .warning-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .warning-icon {
+            font-size: 1.5rem;
+        }
+
+        .warning-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .warning-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #f5e6d3;
+        }
+
+        .warning-content strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .search-section {
+            max-width: 1200px;
+            margin: -1rem auto 0;
+            padding: 0 2rem 2rem;
+            position: relative;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d4a574;
+            width: 18px;
+            height: 18px;
+        }
+
+        .search-container:focus-within .search-icon {
+            color: #c19a6b;
+        }
+
+        .search-input {
+            width: 100%;
+            background: #3e2723;
+            border: 1px solid #6d4c41;
+            border-radius: 9999px;
+            padding: 0.9rem 1rem 0.9rem 3rem;
+            color: #fdf6e3;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .search-input:focus {
+            border-color: #d4a574;
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: #a67c52;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1rem 2rem;
+        }
+
+        .final-reminder {
+            background: linear-gradient(135deg, #4e342e 0%, #3e2723 100%);
+            border: 2px solid #d4a574;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .final-reminder-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-reminder-icon {
+            font-size: 1.5rem;
+        }
+
+        .final-reminder h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #d4a574;
+        }
+
+        .final-reminder-text {
+            color: #e8d5b7;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .final-reminder-warning {
+            color: #ff9d76;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .final-reminder-date {
+            color: #bcaaa4;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .sections {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .section {
+            background: linear-gradient(135deg, #3e2723 0%, #2c1810 100%);
+            border: 1px solid #6d4c41;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .section:hover {
+            border-color: #d4a574;
+            box-shadow: 0 5px 20px rgba(212, 165, 116, 0.2);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: rgba(212, 165, 116, 0.1);
+        }
+
+        .section-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-icon {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bg-pink { background: linear-gradient(135deg, #8b6f47, #6d4c41); }
+        .bg-yellow { background: linear-gradient(135deg, #c19a6b, #a67c52); }
+        .bg-purple { background: linear-gradient(135deg, #9c6644, #7d5260); }
+        .bg-rose { background: linear-gradient(135deg, #8d6e63, #6d4c41); }
+        .bg-amber { background: linear-gradient(135deg, #d4a574, #c19a6b); }
+        .bg-fuchsia { background: linear-gradient(135deg, #a1887f, #8d6e63); }
+        .bg-red { background: linear-gradient(135deg, #9c5d3e, #7d4f3a); }
+        .bg-orange { background: linear-gradient(135deg, #bf8f68, #a67c52); }
+        .bg-green { background: linear-gradient(135deg, #8e7c5e, #6d5d4f); }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #d4a574;
+        }
+
+        .section-count {
+            background: rgba(212, 165, 116, 0.2);
+            color: #e8d5b7;
+            font-size: 0.875rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            border: 1px solid #8b6f47;
+        }
+
+        .chevron {
+            transition: transform 0.3s;
+            color: #d4a574;
+        }
+
+        .section.expanded .chevron {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            display: none;
+            border-top: 1px solid #6d4c41;
+            padding: 1.25rem;
+            background: rgba(44, 24, 16, 0.5);
+        }
+
+        .section.expanded .section-content {
+            display: block;
+        }
+
+        .item {
+            background: linear-gradient(135deg, #3e2723 0%, #2c1810 100%);
+            border: 1px solid #6d4c41;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #d4a574;
+            margin-bottom: 1rem;
+        }
+
+        .info-block {
+            background: rgba(62, 39, 35, 0.5);
+            border-left: 4px solid;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-block.concept { border-left-color: #d4a574; }
+        .info-block.details { border-left-color: #c19a6b; }
+
+        .info-block-content {
+            color: #e8d5b7;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .footer {
+            margin-top: 1rem;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .footer p {
+            color: #a67c52;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, #3e2723 0%, #2c1810 100%);
+            border: 1px solid #6d4c41;
+            border-radius: 0.5rem;
+        }
+
+        .no-results-icon {
+            font-size: 3rem;
+            color: #6d4c41;
+            margin-bottom: 1rem;
+        }
+
+        .no-results-text {
+            color: #a67c52;
+            font-size: 1.125rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .cake-icon {
+                font-size: 2rem;
+            }
+
+            .warning-box {
+                padding: 1.25rem 1.5rem;
+            }
+
+            .search-section {
+                padding: 0 1rem 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-title">
+            <h1>Normativa Petit Délice</h1>
+        </div>
+        
+        <div class="warning-box">
+            <div class="warning-header">
+                <span class="warning-icon">⚠️</span>
+                <h3 class="warning-title">Normativa de Cumplimiento Obligatorio</h3>
+            </div>
+            <p class="warning-content">
+                Todos los empleados deben <strong>leer y comprender</strong> completamente esta normativa. El desconocimiento <strong>no exime de responsabilidad.</strong> El cumplimiento de estas normas es fundamental para mantener la calidad y profesionalismo de Petit Délice.
+            </p>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <div class="search-container">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Buscar en la normativa...">
+        </div>
+    </div>
+
+    <!-- Content Container -->
+    <div class="container">
+        <!-- Sections -->
+        <div class="sections" id="sectionsContainer"></div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>💡 Usa la barra de búsqueda para encontrar normativa específica</p>
+            <p>Haz clic en cada sección para ver los detalles completos</p>
+        </div>
+    </div>
+
+    <script>
+        const sections = [
+            {
+                id: 'requisitos',
+                title: 'Requisitos para Trabajar',
+                icon: '📋',
+                color: 'bg-pink',
+                items: [
+                    {
+                        title: 'Requisitos Mínimos',
+                        concept: `✅ Tener mínimo un tiempo de actividad en la ciudad
+✅ Edad mínima: 18 años (excepto con autorización de jefatura)
+✅ Disponibilidad para trabajar al menos 6 horas a la semana
+✅ Tener nociones de rol
+✅ Buen trato, ganas de aprender y trabajar en equipo
+✅ Rellenar correctamente el currículum
+✅ Conocer adecuadamente las normativas
+✅ Responder bien a la entrevista previa`
+                    }
+                ]
+            },
+            {
+                id: 'rangos',
+                title: 'Estructura de Rangos',
+                icon: '👥',
+                color: 'bg-yellow',
+                items: [
+                    {
+                        title: 'JEFE',
+                        concept: 'Es quien lidera y toma las decisiones más importantes del negocio. Supervisa toda la operación, define la visión y objetivos de la pastelería, controla los costos e ingresos, y aprueba contrataciones, compras y estrategias. También representa la imagen del negocio ante clientes, socios o en redes sociales.'
+                    },
+                    {
+                        title: 'SUBJEFE',
+                        concept: 'Actúa como mano derecha del jefe, apoyando en la gestión diaria y operativa del local. Organiza los horarios y turnos del personal, supervisa que todo funcione correctamente, resuelve imprevistos y se asegura de que se cumplan las normas cuando el jefe no está presente. También puede encargarse del control de inventario y pequeños pedidos.'
+                    },
+                    {
+                        title: 'ENCARGADO',
+                        concept: 'Está al frente del equipo durante su turno. Se asegura de que todo el personal cumpla con sus tareas, mantiene el orden y la limpieza del espacio, coordina la comunicación entre cocina y sala, y atiende necesidades urgentes de clientes o trabajadores. También informa al subjefe o jefe sobre cualquier incidencia o mejora necesaria.'
+                    },
+                    {
+                        title: 'DEPARTAMENTO DE COCINA',
+                        concept: 'Está formado por pasteleros y ayudantes encargados de la preparación y decoración de los productos. Trabajan siguiendo recetas y estándares de calidad, mantienen la limpieza e higiene del área, controlan el uso de materias primas y pueden aportar ideas para nuevas creaciones bajo supervisión.'
+                    },
+                    {
+                        title: 'DEPARTAMENTO DE SALA',
+                        concept: 'Incluye a camareros, baristas y personal de atención al cliente. Son responsables de servir productos, atender mostrador o mesas, mantener un ambiente agradable, gestionar cobros en caja y garantizar una experiencia positiva para los clientes. También se encargan de comunicar comentarios o sugerencias al encargado.'
+                    }
+                ]
+            },
+            {
+                id: 'normas',
+                title: 'Normas Generales',
+                icon: '📜',
+                color: 'bg-purple',
+                items: [
+                    {
+                        title: 'Confidencialidad y Uniforme',
+                        concept: `❌ No revelar información del local ni de sus clientes
+❌ No usar el uniforme fuera de servicio
+✅ La jefatura y empleados deben vestir correctamente el uniforme
+✅ Informar en el canal correspondiente al renunciar o ser despedido`
+                    },
+                    {
+                        title: 'Character Kill (CK) y Autoridad',
+                        concept: `🎭 En caso de CK, depende de jefatura si debes volver a postular o recuperas tu rango previo
+
+👔 La jefatura tiene poder absoluto en el local y puede tomar medidas necesarias contra:
+• Atentados
+• Sabotajes
+• Huelgas en el local o alrededores`
+                    },
+                    {
+                        title: 'Zona Segura',
+                        concept: '🛡️ La zona donde se encuentra Petit Délice y sus alrededores será considerada Zona Segura, protegiendo a empleados y clientes.'
+                    }
+                ]
+            },
+            {
+                id: 'prohibiciones',
+                title: 'Prohibiciones Estrictas',
+                icon: '🚫',
+                color: 'bg-rose',
+                items: [
+                    {
+                        title: 'Prohibiciones Críticas',
+                        concept: `🚫 TOTALMENTE PROHIBIDO:
+❌ Clientes usando uniforme del local
+❌ Disparar o secuestrar a trabajadores (enviar /report)
+❌ Ofrecer/vender productos de otros establecimientos dentro o cerca
+❌ Negarse a mostrar cámaras de seguridad a la policía
+❌ Ingresar con animación, PG o realizar VDM (será reportado)
+❌ Entrar con máscaras o armas (deben dejarse en vehículos)
+❌ Iniciar o participar en rol agresivo estando de servicio`
+                    },
+                    {
+                        title: 'Uso de Esposas',
+                        concept: '🔗 Solo se pueden usar esposas con consentimiento e información previa de jefatura.'
+                    }
+                ]
+            },
+            {
+                id: 'beneficios',
+                title: 'Beneficios y Salarios',
+                icon: '💰',
+                color: 'bg-amber',
+                items: [
+                    {
+                        title: 'Beneficios del Personal',
+                        concept: `🎁 Los trabajadores de Petit Délice tienen acceso gratuito a:
+✅ Todas las comidas y bebidas
+✅ Vendas y tiritas
+✅ Kits de reparación
+
+📝 Siempre anotar en el canal correspondiente del Discord`
+                    },
+                    {
+                        title: 'Incentivos Semanales',
+                        concept: `💵 SALARIO BASE (cada 15 minutos):
+• Sugar Lady (Jefa): 2.000€
+• Mister Syroup (Subjefes): 1.900€
+• Galleta Suprema (Encargados): 1.850€
+• Departamento de Coina: 1.800€ / 1.750€ / 1.700€
+• Departamento de Sala: 1.800€ / 1.750€ / 1.700€
+
+📊 INCENTIVOS (lunes a miércoles):
+• Galleta Suprema (Encargado general): 15.000€/h
+• Gran Maestro del Glaseado y Mayordomo del Carrito (encargados de cocina y sala): 13.000€/h
+• Reyes del Glaseado y Sirvientes del Cupcakelandia (expertos de cocina y sala): 10.000€/h
+• Hechiceros del Fondant y Repartidores de Dulzura (novatos de cocina y sala): 8.000€/h
+• Magos del Merengue y Lanzadores de Azúcar (en prácticas de cocina y sala): 6.000€/h
+
+⚠️ Requisito: Mínimo 6 horas semanales o justificación previa`
+                    },
+                    {
+                        title: 'Bonos por Ventas',
+                        concept: '🏆 Se recompensará con bonos semanales a las tres personas que más ventas hagan durante la semana.'
+                    }
+                ]
+            },
+            {
+                id: 'sanciones',
+                title: 'Sistema de Sanciones',
+                icon: '⚠️',
+                color: 'bg-red',
+                items: [
+                    {
+                        title: 'Tipos de Sanciones',
+                        concept: `🍪 TOQUE DE GALLETITA (Avisos):
+• 3 avisos acumulados = 1 warn
+
+🔥 GALLETITA QUEMADA (Warn):
+• 3 warns = warn temporal correspondiente
+
+📅 AUSENCIAS:
+• No justificar ausencias de 3 a 6 días = warn o despido
+• Ausencias indefinidas sin justificar = warn o despido
+
+💢 Motivos de sanción:
+❌ Incumplimiento de normas
+❌ Faltas de respeto
+❌ Toxicidad
+❌ Acciones malintencionadas contra local, empleados o clientes`
+                    }
+                ]
+            },
+            {
+                id: 'fichaje',
+                title: 'Sistema de Fichaje',
+                icon: '⏰',
+                color: 'bg-fuchsia',
+                items: [
+                    {
+                        title: 'Fichaje Personal',
+                        concept: `📋 RESPONSABILIDADES:
+✅ Abrir y cerrar tu fichaje personal siempre que trabajes
+✅ Los fichajes deben durar mínimo 30 minutos (sino, eliminar)
+✅ Con job activo SIEMPRE debes estar trabajando en el local
+✅ Ausencia máxima: 10 minutos si hay compañeros
+✅ Si estás solo/a, debes cerrar fichaje al ausentarte
+
+⏱️ HORAS OBLIGATORIAS:
+Mínimo 6 horas por semana`
+                    },
+                    {
+                        title: 'Apertura del Local',
+                        concept: `🚪 PROTOCOLO:
+✅ Primera persona que llegue: abre fichaje personal Y apertura del local
+✅ Pulsar Y → Mi trabajo → Abrir negocio
+✅ Última persona al irse: cierra el local (Y → Cerrar negocio)
+✅ Si te vas y hay compañeros, etiqueta a alguien para que cierre
+
+❌ PROHIBIDO dejar la apertura del local sin cerrar`
+                    },
+                    {
+                        title: 'Ponerse de Servicio',
+                        concept: `👔 PROCEDIMIENTO:
+1. Abrir fichaje personal en Discord
+2. Abrir apertura del local (si eres el primero)
+3. Pulsar Y → Mi trabajo → Abrir negocio
+4. Ponerse de servicio y trabajar
+5. Al irte: salir de servicio y cerrar`
+                    }
+                ]
+            },
+            {
+                id: 'anuncios',
+                title: 'Anuncios y Publicidad',
+                icon: '📢',
+                color: 'bg-orange',
+                items: [
+                    {
+                        title: 'Reglas de Anuncios',
+                        concept: `⏰ TEMPORIZACIÓN:
+✅ Respetar 20 minutos entre anuncios
+❌ NO hacer publicidad por /twt o /anon
+✅ SOLO usar /anuncionegocio para publicidad
+
+💬 RESPUESTAS:
+✅ Si preguntan por local abierto, puedes responder por /twt: "Petit Délice"
+
+🚫 CONFLICTOS:
+❌ No pisar anuncios de otros locales
+✅ Si ocurre, enviar /msg pidiendo disculpas`
+                    }
+                ]
+            },
+            {
+                id: 'tormenta',
+                title: 'Protocolo de Tormentas',
+                icon: '⛈️',
+                color: 'bg-green',
+                items: [
+                    {
+                        title: 'Ir a Tormentas',
+                        concept: `🌩️ CONDICIONES:
+✅ Puedes ir a tormentas si hay más de un empleado
+❌ NO dejar el local solo
+
+👥 CON MÁS DE 2 EMPLEADOS:
+✅ El que vaya debe meterse en cocina o baño antes de ir
+✅ Así el local sigue cubierto`
+                    }
+                ]
+            },
+            {
+                id: 'ascensos',
+                title: 'Ascensos y Descensos',
+                icon: '📈',
+                color: 'bg-purple',
+                items: [
+                    {
+                        title: 'Sistema de Promoción',
+                        concept: `⬆️ ASCENSOS:
+✅ Se sube de rango cada 2 semanas consecutivas
+✅ Requisito: cumplir horas mínimas semanales
+
+⬇️ CONSECUENCIAS:
+❌ Primera semana sin horas mínimas sin justificar = DESPIDO
+❌ Semana sin trabajar ni justificar (después de prueba) = Aviso
+❌ Segunda semana consecutiva sin señales = Warn o DESPIDO`
+                    }
+                ]
+            },
+            {
+                id: 'veto',
+                title: 'Proceso de Veto',
+                icon: '🚷',
+                color: 'bg-red',
+                items: [
+                    {
+                        title: 'Protocolo de Veto',
+                        concept: `📋 CUÁNDO APLICAR:
+• Cliente buscando problemas
+• Creando caos dentro o en la entrada
+• No respetando indicaciones
+• Situaciones extremas necesarias
+
+🔄 PROCEDIMIENTO PASO A PASO:
+1️⃣ Pedir amablemente que abandone el local (varias veces)
+2️⃣ Si se niega: informar que se llamará a la policía
+3️⃣ Si insiste: pedir DNI
+         • Si lo da: hacer captura y ponerlo en canal de vetos
+         • Si no lo da: llamar policía (/entorno) y cerrar puerta
+4️⃣ Cuando venga policía: explicar con calma y pedir que informe al individuo
+5️⃣ Una vez vetado: informar que no puede estar a 250 metros del local
+6️⃣ Si vuelve: llamar a la policía nuevamente`
+                    }
+                ]
+            },
+            {
+                id: 'vehiculo',
+                title: 'Vehículo del Local',
+                icon: '🚗',
+                color: 'bg-amber',
+                items: [
+                    {
+                        title: 'Uso del Vehículo',
+                        concept: `🚗 NORMAS DE USO:
+✅ Solo sacar con permiso explícito de jefatura
+✅ Solicitar con justificación previa (hospital, parking)
+❌ NUNCA para uso personal
+❌ NUNCA para ir por la ciudad
+
+📋 Usar de forma responsable y con autorización`
+                    }
+                ]
+            },
+            {
+                id: 'zona-segura',
+                title: 'Zona Segura',
+                icon: '🛡️',
+                color: 'bg-green',
+                items: [
+                    {
+                        title: 'Normativa de Zona Segura',
+                        concept: `🛡️ Petit Délice es ZONA SEGURA conforme a normativa general de la ciudad.
+
+🚫 COMPORTAMIENTOS PROHIBIDOS:
+❌ Insultos o lenguaje inapropiado
+❌ Alteración del orden que perturbe la tranquilidad
+❌ Uso de máscaras en entrada o dentro del local
+
+✅ Garantizar ambiente tranquilo para empleados y clientes`
+                    }
+                ]
+            }
+        ];
+
+        function renderSections(filteredSections) {
+            const container = document.getElementById('sectionsContainer');
+            
+            if (filteredSections.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🚫</div>
+                        <p class="no-results-text">No se encontraron resultados</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredSections.map(section => `
+                <div class="section" data-section-id="${section.id}">
+                    <div class="section-header" onclick="toggleSection('${section.id}')">
+                        <div class="section-header-left">
+                            <div class="section-icon ${section.color}">
+                                <span style="font-size: 1.5rem">${section.icon}</span>
+                            </div>
+                            <h2 class="section-title">${section.title}</h2>
+                            <span class="section-count">${section.items.length}</span>
+                        </div>
+                        <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="section-content">
+                        ${section.items.map(item => `
+                            <div class="item">
+                                <h3 class="item-title">${item.title}</h3>
+                                ${item.concept ? `
+                                    <div class="info-block concept">
+                                        <p class="info-block-content">${item.concept}</p>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSection(sectionId) {
+            const section = document.querySelector(`[data-section-id="${sectionId}"]`);
+            section.classList.toggle('expanded');
+        }
+
+        function filterSections(searchTerm) {
+            const term = searchTerm.toLowerCase();
+            
+            if (!term) {
+                renderSections(sections);
+                return;
+            }
+
+            const filtered = sections.map(section => ({
+                ...section,
+                items: section.items.filter(item =>
+                    item.title.toLowerCase().includes(term) ||
+                    (item.concept && item.concept.toLowerCase().includes(term))
+                )
+            })).filter(section => section.items.length > 0);
+
+            renderSections(filtered);
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            filterSections(e.target.value);
+        });
+
+        // Initial render
+        renderSections(sections);
+    </script>
+</body>
+</html>
